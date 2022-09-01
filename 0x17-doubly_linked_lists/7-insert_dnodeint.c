@@ -20,22 +20,29 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 	for (i = 0; idx != 0 && i < idx - 1 && temp_h != NULL; i++)
 		temp_h = temp_h->next;
 
-	if (temp_h == NULL)
+	if (temp_h == NULL && i != idx)
 		return (NULL);
 
 	node = malloc(sizeof(dlistint_t));
 	if (node == NULL)
 		return (NULL);
-
 	node->n = n;
-	node->next = temp_h->next;
-	node->prev = temp_h;
-	if (temp_h->next != NULL)
-		temp_h->next->prev = node;
-	temp_h->next = node;
 
-	if (idx == 0)
+	if (temp_h == NULL || temp_h == *h)
+	{
+		node->next = temp_h;
+		if (temp_h != NULL)
+			temp_h->prev = node;
 		*h = node;
+	}
+	else
+	{
+		node->next = temp_h->next;
+		node->prev = temp_h;
+		if (temp_h->next != NULL)
+			temp_h->next->prev = node;
+		temp_h->next = node;
+	}
 
 	return (node);
 }
