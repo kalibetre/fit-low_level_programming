@@ -20,7 +20,7 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 		return (add_dnodeint(h, n));
 
 	temp_h = *h;
-	for (i = 0; i <= idx && temp_h != NULL; i++)
+	for (i = 0; i < idx && temp_h != NULL; i++)
 		temp_h = temp_h->next;
 
 	if (temp_h == NULL)
