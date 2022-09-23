@@ -11,6 +11,9 @@ shash_table_t *shash_table_create(unsigned long int size)
 	shash_table_t *shash_table;
 	unsigned long int i;
 
+	if (size == 0)
+		return (NULL);
+
 	shash_table = malloc(sizeof(shash_table_t));
 	if (shash_table == NULL)
 		return (NULL);
@@ -85,41 +88,35 @@ int shash_table_set(shash_table_t *ht, const char *key, const char *value)
  */
 void add_to_sorted_list(shash_table_t *ht, shash_node_t *node)
 {
-	shash_node_t *temp, *prev;
+	shash_node_t *temp;
 
 	if (ht->shead == NULL)
 	{
 		ht->shead = node;
 		ht->stail = node;
 	}
+	else if (strcmp(node->key, ht->shead->key) <= 0)
+	{
+		node->snext = ht->shead;
+		ht->shead->sprev = node;
+		ht->shead = node;
+	}
+	else if (strcmp(node->key, ht->stail->key) > 0)
+	{
+		ht->stail->snext = node;
+		node->sprev = ht->stail;
+		ht->stail = node;
+	}
 	else
 	{
 		temp = ht->shead;
-		prev = temp;
 		while (temp != NULL && strcmp(temp->key, node->key) < 0)
-		{
-			prev = temp;
 			temp = temp->snext;
-		}
 
-		if (prev->sprev == NULL)
-		{
-			prev->sprev = node;
-			node->snext = prev;
-			ht->shead = node;
-		}
-		else
-		{
-			prev->snext = node;
-			node->sprev = prev;
-			if (temp == NULL)
-				ht->stail = node;
-			else
-			{
-				node->snext = temp;
-				temp->sprev = node;
-			}
-		}
+		node->sprev = temp->sprev;
+		temp->sprev->snext = node;
+		node->snext = temp;
+		temp->sprev = node;
 	}
 }
 
