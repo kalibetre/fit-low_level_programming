@@ -19,10 +19,6 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 		return (0);
 	idx = key_index((const unsigned char *)key, ht->size);
 
-	node = malloc(sizeof(hash_node_t));
-	if (node == NULL)
-		return (0);
-
 	temp = ht->array[idx];
 	while (temp != NULL && strcmp(temp->key, key) != 0)
 		temp = temp->next;
@@ -36,6 +32,9 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 	}
 	else
 	{
+		node = malloc(sizeof(hash_node_t));
+		if (node == NULL)
+			return (0);
 		node->key = strdup(key);
 		if (node->key == NULL)
 			return (0);
