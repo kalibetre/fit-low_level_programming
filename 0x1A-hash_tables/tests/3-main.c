@@ -14,5 +14,7 @@ int main(void)
 
 	ht = hash_table_create(1024);
 	hash_table_set(ht, "betty", "cool");
+	hash_table_set(ht, "hetairas", "value - hetairas");
+	hash_table_set(ht, "mentioner", "value - hetairas");
 	return (EXIT_SUCCESS);
 }
