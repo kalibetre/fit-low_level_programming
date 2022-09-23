@@ -66,7 +66,7 @@ int shash_table_set(shash_table_t *ht, const char *key, const char *value)
 		node->key = strdup(key);
 		if (node->key == NULL)
 			return (0);
-		node->value = strdup(key);
+		node->value = strdup(value);
 		if (node->value == NULL)
 			return (0);
 		node->next = ht->array[idx];
@@ -92,24 +92,34 @@ void add_to_sorted_list(shash_table_t *ht, shash_node_t *node)
 		ht->shead = node;
 		ht->stail = node;
 	}
-
-	temp = ht->shead;
-	prev = temp;
-	while (temp != NULL && strcmp(temp->value, node->value) < 0)
-	{
-		prev = temp;
-		temp = temp->snext;
-	}
-
-	prev->snext = node;
-	node->sprev = prev;
-
-	if (temp == NULL)
-		ht->stail = node;
 	else
 	{
-		node->snext = temp;
-		temp->sprev = node;
+		temp = ht->shead;
+		prev = temp;
+		while (temp != NULL && strcmp(temp->key, node->key) < 0)
+		{
+			prev = temp;
+			temp = temp->snext;
+		}
+
+		if (prev->sprev == NULL)
+		{
+			prev->sprev = node;
+			node->snext = prev;
+			ht->shead = node;
+		}
+		else
+		{
+			prev->snext = node;
+			node->sprev = prev;
+			if (temp == NULL)
+				ht->stail = node;
+			else
+			{
+				node->snext = temp;
+				temp->sprev = node;
+			}
+		}
 	}
 }
 
@@ -194,10 +204,29 @@ void shash_table_print_rev(const shash_table_t *ht)
 }
 
 /**
- * shash_table_print - deletes a hash table
+ * shash_table_delete - deletes a hash table
  * @ht: the hash table
  */
 void shash_table_delete(shash_table_t *ht)
 {
-	(void)ht;
+	unsigned long int idx;
+	shash_node_t *temp = NULL, *node = NULL;
+
+	if (ht != NULL && ht->array != NULL)
+	{
+		for (idx = 0; idx < ht->size; idx++)
+		{
+			node = ht->array[idx];
+			while (node != NULL)
+			{
+				free(node->key);
+				free(node->value);
+				temp = node;
+				node = node->next;
+				free(temp);
+			}
+		}
+		free(ht->array);
+		free(ht);
+	}
 }
