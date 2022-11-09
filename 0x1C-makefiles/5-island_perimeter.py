@@ -23,8 +23,8 @@ def island_perimeter(grid):
             if grid[i][j] == 1:
                 sides = [
                     grid[i - 1][j] if i != 0 else 0,
-                    grid[i][j + 1] if j < len(width) else 0,
-                    grid[i + 1][j] if i < len(height) else 0,
+                    grid[i][j + 1] if j < width - 1 else 0,
+                    grid[i + 1][j] if i < height - 1 else 0,
                     grid[i][j - 1] if j != 0 else 0,
                 ]
                 perimeter += sum([1 if v == 0 else 0 for v in sides])
