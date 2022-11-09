@@ -19,8 +19,8 @@ def island_perimeter(grid):
     width = len(grid[0])
     perimeter = 0
 
-    for i in range(1, height - 1):
-        for j in range(1, width - 1):
+    for i in range(0, height):
+        for j in range(0, width):
             if grid[i][j] == 1:
                 sides = [grid[i][j - 1], grid[i + 1][j],
                          grid[i][j + 1], grid[i - 1][j]]
