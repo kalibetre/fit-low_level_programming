@@ -3,6 +3,7 @@
 /**
  * linear_search - searches through a an array using linear search
  * algorithm
+ *
  * @array: pointer to the first element of the array to search
  * @size: the size of the array
  * @value: the value to be searched
