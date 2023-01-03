@@ -15,18 +15,26 @@ int interpolation_search(int *array, size_t size, int value)
 	if (array == NULL)
 		return (-1);
 
-	while ((array[h] != array[l]) && (value >= array[l]) && (value <= array[h]))
+	while ((array[h] != array[l]))
 	{
-		pos = (double)(h - l) / (array[h] - array[l]);
-		pos = l + (pos * (value - array[l]));
+		pos = (((double)(h - l) / (array[h] - array[l])) * (value - array[l]));
+		pos += l;
+		if (pos >= size)
+		{
+			printf("Value checked array[%ld] is out of range\n", pos);
+			break;
+		}
 
 		printf("Value checked array[%ld] = [%d]\n", pos, array[pos]);
-		if (array[pos] < value)
-			l = pos + 1;
-		else if (value < array[pos])
-			h = pos - 1;
-		else
-			return (pos);
+		if ((value >= array[l]) && (value <= array[h]))
+		{
+			if (array[pos] < value)
+				l = pos + 1;
+			else if (value < array[pos])
+				h = pos - 1;
+			else
+				return (pos);
+		}
 	}
 
 	if (value == array[l])
