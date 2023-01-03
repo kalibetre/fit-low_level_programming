@@ -43,6 +43,8 @@ int _advanced_binary(int *array, size_t left, size_t right, int value)
 
 	if (array[mid] == value)
 	{
+		if (array[left] == value)
+			return (left);
 		if (mid > 0 && array[mid - 1] == value)
 			return (_advanced_binary(array, left, mid, value));
 		return (mid);
