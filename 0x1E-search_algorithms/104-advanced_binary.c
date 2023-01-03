@@ -50,7 +50,7 @@ int _advanced_binary(int *array, size_t left, size_t right, int value)
 	else if (array[mid] < value)
 		left = mid + 1;
 	else if (array[mid] > value)
-		right = mid - 1;
+		right = mid;
 
 	return (_advanced_binary(array, left, right, value));
 }
