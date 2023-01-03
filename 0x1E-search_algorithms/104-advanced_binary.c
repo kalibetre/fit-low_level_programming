@@ -26,7 +26,8 @@ void _print_array(int *array, size_t low, size_t high)
  * algorithm but returns the first occurrence
  *
  * @array: pointer to the first element of the array to search
- * @size: the size of the array
+ * @left: the left bound of the array
+ * @right: the right bound of the array
  * @value: the value to be searched
  * Return: the first index where the value is located or -1
  */
