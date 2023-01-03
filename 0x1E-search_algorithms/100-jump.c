@@ -17,8 +17,7 @@ int jump_search(int *array, size_t size, int value)
 
 	step = (size_t)sqrt(size);
 	idx = low;
-	do
-	{
+	do {
 		printf("Value checked array[%ld] = [%d]\n", idx, array[idx]);
 		if (array[idx] == value)
 			return (idx);
@@ -30,8 +29,7 @@ int jump_search(int *array, size_t size, int value)
 	idx = low;
 	printf("Value found between indexes [%ld] and [%ld]\n", low, high);
 
-	do
-	{
+	do {
 		printf("Value checked array[%ld] = [%d]\n", idx, array[idx]);
 		if (array[idx] == value)
 			return (idx);
