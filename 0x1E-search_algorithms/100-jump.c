@@ -34,7 +34,7 @@ int jump_search(int *array, size_t size, int value)
 		if (array[idx] == value)
 			return (idx);
 		idx++;
-	} while (idx < (high < size - 1 ? high : size - 1));
+	} while (idx < size && idx <= high);
 
 	return (-1);
 }
