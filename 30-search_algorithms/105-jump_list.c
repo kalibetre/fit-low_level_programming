@@ -24,9 +24,7 @@ listint_t *jump_list(listint_t *list, size_t size, int value)
 	while (idx < size && front != NULL)
 	{
 		printf("Value checked at index [%ld] = [%d]\n", front->index, front->n);
-		if (front->n == value)
-			return (front);
-		else if (front->n > value || front->next == NULL)
+		if (front->n >= value || front->next == NULL)
 			break;
 
 		low = idx;
